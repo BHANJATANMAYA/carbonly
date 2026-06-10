@@ -73,6 +73,10 @@ interface AppState {
   setLoading: (loading: boolean) => void;
   setLanguage: (lang: string) => void;
   
+  // Theme Actions
+  theme: 'light' | 'dark';
+  toggleTheme: () => void;
+  
   // Calculation actions
   updateInput: (input: Partial<FootprintCalculationInput>) => void;
   saveCalculation: (input: FootprintCalculationInput) => FootprintResult;
@@ -143,6 +147,7 @@ export const useAppStore = create<AppState>()(
       history: [],
       goals: [],
       challenges: DEFAULT_CHALLENGES,
+      theme: 'light',
 
       setUser: (userData) =>
         set((state) => {
@@ -172,6 +177,12 @@ export const useAppStore = create<AppState>()(
             return {};
           }
           return { user: { ...state.user, language: lang } };
+        }),
+
+      toggleTheme: () =>
+        set((state) => {
+          const nextTheme = state.theme === 'light' ? 'dark' : 'light';
+          return { theme: nextTheme };
         }),
 
       updateInput: (input) =>
@@ -421,7 +432,8 @@ export const useAppStore = create<AppState>()(
         currentResult: state.currentResult,
         goals: state.goals,
         challenges: state.challenges,
-        user: state.user
+        user: state.user,
+        theme: state.theme
       })
     }
   )

@@ -99,9 +99,9 @@ export const Dashboard: React.FC = () => {
           <span className="text-[10px] font-bold uppercase tracking-widest text-primary block">
             📊 Carbon Analytics
           </span>
-          <h1 className="text-4xl sm:text-5xl font-black tracking-tighter leading-[0.9] font-heading text-white">
+          <h1 className="text-4xl sm:text-5xl font-black tracking-tighter leading-[0.9] font-heading text-heading">
             SMART CARBON <br />
-            <span className="text-stroke">DASHBOARD.</span>
+            <span className="text-stroke-dark">DASHBOARD.</span>
           </h1>
           <p className="text-xs text-muted-foreground font-medium">Detailed metrics of your greenhouse gas emissions</p>
         </div>
@@ -111,14 +111,14 @@ export const Dashboard: React.FC = () => {
           className="sohub-pill-btn text-white group py-1.5 pr-1.5 pl-6"
         >
           <span className="font-bold text-xs uppercase tracking-wider">Recalculate Footprint</span>
-          <span className="sohub-pill-btn-icon text-white bg-slate-950/40">
+          <span className="sohub-pill-btn-icon text-white bg-white/20">
             <BarChart3 size={16} />
           </span>
         </Link>
       </div>
 
       {isMock && (
-        <div className="bg-yellow-500/5 border border-yellow-500/20 text-yellow-400 rounded-3xl p-5 flex gap-4 items-start text-xs relative z-10 shadow-neon-yellow/5">
+        <div className="bg-yellow-500/5 border border-yellow-500/20 text-yellow-600 rounded-3xl p-5 flex gap-4 items-start text-xs relative z-10 shadow-sm">
           <ShieldAlert size={22} className="flex-shrink-0 mt-0.5" />
           <div className="space-y-1">
             <p className="font-bold uppercase tracking-wider">Showing seeded benchmark data</p>
@@ -131,44 +131,44 @@ export const Dashboard: React.FC = () => {
 
       {/* Grid: Key Stat Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
-        <div className="glass-panel glass-panel-hover rounded-[2rem] p-6 border border-white/5 space-y-3 relative overflow-hidden">
+        <div className="glass-panel glass-panel-hover rounded-[2rem] p-6 border border-border space-y-3 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-full blur-xl pointer-events-none" />
           <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block">Monthly Total</span>
           <div className="flex items-baseline gap-1">
-            <span className="text-3xl font-black text-white font-heading">{displayResult.grandTotalMonthlyKg}</span>
+            <span className="text-3xl font-black text-heading font-heading">{displayResult.grandTotalMonthlyKg}</span>
             <span className="text-xs text-muted-foreground font-semibold">kg CO₂e</span>
           </div>
-          <span className="text-xs text-emerald-400 flex items-center gap-1 font-semibold">
+          <span className="text-xs text-emerald-600 flex items-center gap-1 font-semibold">
             <TrendingDown size={14} /> -8% vs last month
           </span>
         </div>
 
-        <div className="glass-panel glass-panel-hover rounded-[2rem] p-6 border border-white/5 space-y-3 relative overflow-hidden">
+        <div className="glass-panel glass-panel-hover rounded-[2rem] p-6 border border-border space-y-3 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-500/5 rounded-full blur-xl pointer-events-none" />
           <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block">Yearly Projection</span>
           <div className="flex items-baseline gap-1">
-            <span className="text-3xl font-black text-white font-heading">{displayResult.grandTotalYearlyTonnes}</span>
+            <span className="text-3xl font-black text-heading font-heading">{displayResult.grandTotalYearlyTonnes}</span>
             <span className="text-xs text-muted-foreground font-semibold">tonnes CO₂e</span>
           </div>
           <span className="text-xs text-muted-foreground font-medium block">Estimated lifecycle sum</span>
         </div>
 
-        <div className="glass-panel glass-panel-hover rounded-[2rem] p-6 border border-white/5 space-y-3 relative overflow-hidden">
+        <div className="glass-panel glass-panel-hover rounded-[2rem] p-6 border border-border space-y-3 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-24 h-24 bg-orange-500/5 rounded-full blur-xl pointer-events-none" />
           <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block">Primary Source</span>
           <div className="flex items-baseline gap-1">
-            <span className="text-2xl font-black text-white font-heading truncate max-w-full">{getPrimaryCategory()}</span>
+            <span className="text-2xl font-black text-heading font-heading truncate max-w-full">{getPrimaryCategory()}</span>
           </div>
-          <span className="text-xs text-orange-400 flex items-center gap-1 font-semibold">
+          <span className="text-xs text-orange-600 flex items-center gap-1 font-semibold">
             <Flame size={14} /> Contributes most
           </span>
         </div>
 
-        <div className="glass-panel glass-panel-hover rounded-[2rem] p-6 border border-white/5 space-y-3 relative overflow-hidden">
+        <div className="glass-panel glass-panel-hover rounded-[2rem] p-6 border border-border space-y-3 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-24 h-24 bg-teal-500/5 rounded-full blur-xl pointer-events-none" />
           <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block">Eco-Equivalents</span>
           <div className="flex items-baseline gap-1">
-            <span className="text-3xl font-black text-white font-heading">{treesRequired}</span>
+            <span className="text-3xl font-black text-heading font-heading">{treesRequired}</span>
             <span className="text-xs text-muted-foreground font-semibold">Trees</span>
           </div>
           <span className="text-xs text-primary flex items-center gap-1 font-semibold">
@@ -180,10 +180,10 @@ export const Dashboard: React.FC = () => {
       {/* Grid: Charts Row 1 */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 relative z-10">
         {/* Category Breakdown (Donut) */}
-        <div className="glass-panel rounded-[2rem] p-6 md:p-8 border border-white/5 space-y-6">
+        <div className="glass-panel rounded-[2rem] p-6 md:p-8 border border-border space-y-6">
           <div className="space-y-1">
             <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block">Distribution</span>
-            <h2 className="text-lg font-bold font-heading text-white">Emission Category Breakdown</h2>
+            <h2 className="text-lg font-bold font-heading text-heading">Emission Category Breakdown</h2>
           </div>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
@@ -202,49 +202,49 @@ export const Dashboard: React.FC = () => {
                   ))}
                 </Pie>
                 <Tooltip 
-                  contentStyle={{ backgroundColor: '#090e17', borderColor: 'rgba(240, 246, 248, 0.08)', borderRadius: '1rem' }}
-                  itemStyle={{ color: '#fff' }}
+                  contentStyle={{ backgroundColor: '#ffffff', borderColor: 'rgba(7, 17, 31, 0.08)', borderRadius: '1rem' }}
+                  itemStyle={{ color: '#07111F' }}
                 />
               </PieChart>
             </ResponsiveContainer>
           </div>
           {/* Legend Grid */}
-          <div className="grid grid-cols-2 gap-3 text-xs font-semibold text-muted-foreground pt-2 border-t border-white/5">
+          <div className="grid grid-cols-2 gap-3 text-xs font-semibold text-muted-foreground pt-2 border-t border-border">
             {pieData.map((item) => (
               <div key={item.name} className="flex items-center gap-2.5">
                 <span className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: item.color }} />
-                <span className="truncate">{item.name} ({item.value} kg)</span>
+                <span className="truncate text-text">{item.name} ({item.value} kg)</span>
               </div>
             ))}
           </div>
         </div>
 
         {/* Trend Area Chart */}
-        <div className="glass-panel rounded-[2rem] p-6 md:p-8 border border-white/5 space-y-6">
+        <div className="glass-panel rounded-[2rem] p-6 md:p-8 border border-border space-y-6">
           <div className="space-y-1">
             <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block">Timeline</span>
-            <h2 className="text-lg font-bold font-heading text-white">Carbon Footprint Trend</h2>
+            <h2 className="text-lg font-bold font-heading text-heading">Carbon Footprint Trend</h2>
           </div>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={trendData}>
                 <defs>
                   <linearGradient id="colorEmissions" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#27b7a5" stopOpacity={0.4} />
-                    <stop offset="95%" stopColor="#27b7a5" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#7ED957" stopOpacity={0.4} />
+                    <stop offset="95%" stopColor="#7ED957" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <XAxis dataKey="name" stroke="#4e5564" fontSize={10} tickLine={false} />
-                <YAxis stroke="#4e5564" fontSize={10} tickLine={false} />
+                <XAxis dataKey="name" stroke="#8C9CAE" fontSize={10} tickLine={false} />
+                <YAxis stroke="#8C9CAE" fontSize={10} tickLine={false} />
                 <Tooltip 
-                  contentStyle={{ backgroundColor: '#090e17', borderColor: 'rgba(240, 246, 248, 0.08)', borderRadius: '1rem' }}
-                  itemStyle={{ color: '#fff' }}
+                  contentStyle={{ backgroundColor: '#ffffff', borderColor: 'rgba(7, 17, 31, 0.08)', borderRadius: '1rem' }}
+                  itemStyle={{ color: '#07111F' }}
                 />
-                <Area type="monotone" dataKey="emissions" stroke="#27b7a5" strokeWidth={2} fillOpacity={1} fill="url(#colorEmissions)" />
+                <Area type="monotone" dataKey="emissions" stroke="#7ED957" strokeWidth={2} fillOpacity={1} fill="url(#colorEmissions)" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
-          <p className="text-[10px] text-muted-foreground text-center border-t border-white/5 pt-4">
+          <p className="text-[10px] text-muted-foreground text-center border-t border-border pt-4">
             Progression of total estimated carbon emissions across successive evaluations.
           </p>
         </div>
@@ -253,29 +253,29 @@ export const Dashboard: React.FC = () => {
       {/* Grid: Charts Row 2 */}
       <div className="grid grid-cols-1 gap-6 relative z-10">
         {/* Benchmarking Bar Chart */}
-        <div className="glass-panel rounded-[2rem] p-6 md:p-8 border border-white/5 space-y-6">
+        <div className="glass-panel rounded-[2rem] p-6 md:p-8 border border-border space-y-6">
           <div className="space-y-1">
             <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block">Comparisons</span>
-            <h2 className="text-lg font-bold font-heading text-white">How You Compare (Benchmarking)</h2>
+            <h2 className="text-lg font-bold font-heading text-heading">How You Compare (Benchmarking)</h2>
           </div>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={benchmarkData} barGap={12}>
-                <XAxis dataKey="name" stroke="#4e5564" fontSize={10} tickLine={false} />
-                <YAxis stroke="#4e5564" fontSize={10} tickLine={false} />
+                <XAxis dataKey="name" stroke="#8C9CAE" fontSize={10} tickLine={false} />
+                <YAxis stroke="#8C9CAE" fontSize={10} tickLine={false} />
                 <Tooltip 
-                  contentStyle={{ backgroundColor: '#090e17', borderColor: 'rgba(240, 246, 248, 0.08)', borderRadius: '1rem' }}
-                  itemStyle={{ color: '#fff' }}
+                  contentStyle={{ backgroundColor: '#ffffff', borderColor: 'rgba(7, 17, 31, 0.08)', borderRadius: '1rem' }}
+                  itemStyle={{ color: '#07111F' }}
                 />
-                <Legend verticalAlign="top" height={36} wrapperStyle={{ fontSize: 11, fontWeight: 600 }} />
-                <Bar dataKey="User" fill="#27b7a5" name="Your Carbon Footprint" radius={[6, 6, 0, 0]} />
+                <Legend verticalAlign="top" height={36} wrapperStyle={{ fontSize: 11, fontWeight: 600, color: '#07111F' }} />
+                <Bar dataKey="User" fill="#7ED957" name="Your Carbon Footprint" radius={[6, 6, 0, 0]} />
                 <Bar dataKey="GlobalAverage" fill="#f59e0b" name="Global Average Limit" radius={[6, 6, 0, 0]} />
                 <Bar dataKey="SustainableLimit" fill="#3b82f6" name="Sustainable Target (IPCC)" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
-          <div className="flex items-center gap-3.5 bg-primary/10 border border-primary/20 rounded-2xl p-4 text-xs text-primary shadow-neon-green/5">
-            <Leaf size={18} fill="currentColor" className="flex-shrink-0 animate-pulse" />
+          <div className="flex items-center gap-3.5 bg-primary/10 border border-primary/20 rounded-2xl p-4 text-xs text-heading font-semibold shadow-sm">
+            <Leaf size={18} fill="currentColor" className="flex-shrink-0 text-primary animate-pulse" />
             <span>
               Your footprint is **{Math.round(displayResult.grandTotalMonthlyKg / 166.7 * 100)}%** of the sustainable climate target limit (166.7 kg/month per capita). Try setting goals to lower it.
             </span>

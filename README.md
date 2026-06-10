@@ -4,16 +4,15 @@
 
 ---
 
-## 7 Google Services Integration
+## 6 Google Services Integration
 
-The platform integrates 7 Google services, designed with **graceful degradation** so that all pages function 100% locally/offline using cached data if keys are unconfigured:
+The platform integrates 6 Google services, designed with **graceful degradation** so that all pages function 100% locally/offline using cached data if keys are unconfigured:
 
 | Google Service | Usage | Offline Fallback Behavior |
 |---|---|---|
 | **Gemini 1.5 Flash** | Streams AI Carbon Coach recommendations | Local simulated generator typing replies |
 | **Firebase Auth** | Authenticates users (Email, Google Provider) | Local storage guest session mock credentials |
 | **Firestore DB** | Stores historical calculations & goals data | Local storage memory DB mock wrapper |
-| **Cloud Translation v2** | Translates coach recommendations into 8 Indian regional languages | Serves English message text immediately |
 | **Maps Places API** | Locates recycling, EV, organic & transit points | Lists curated static locations |
 | **Google Calendar** | Generates Deep Links for challenge reminders | Pure URL encoder (requires no API key) |
 | **Natural Language API** | Classifies chatbot query intents & sentiments | Local keyword heuristics intent-parsing |
@@ -34,21 +33,20 @@ The platform integrates 7 Google services, designed with **graceful degradation*
 |                   (Zustand + Storage)                       |
 +-------------------------------------------------------------+
                               |
-           +------------------+------------------+
-           |                                     |
-           v (If API Keys Exist)                 v (Fallback)
+            +------------------+------------------+
+            |                                     |
+            v (If API Keys Exist)                 v (Fallback)
 +------------------------+             +----------------------+
 |     CLOUD SERVICES     |             |    LOCAL MOCK API    |
 |   - Firebase Auth      |             |   - MockAuth (Local) |
 |   - Firestore DB       |             |   - MockDb (Local)   |
-|   - Gemini 1.5 Flash   |             |   - Local Translate  |
-|   - Translation API    |             |   - Cosine CosSim    |
+|   - Gemini 1.5 Flash   |             |   - Cosine CosSim    |
 |   - Places API / NL    |             |   - Keyword search   |
 +------------------------+             +----------------------+
 ```
 
 - **Offline-First Resilience**: If Firebase/Gemini credentials are not provided in the `.env.local` config, the app automatically transitions to a custom client-side mock framework that replicates Auth, Firestore, and AI streams.
-- **Glassmorphism Design System**: Modern dark-theme aesthetics featuring deep colors, backdrops, micro-animations, Outfit font headings, and Inter body text.
+- **Theme Customization (Light/Dark Mode)**: Fully customizable, persisted light mode (soft light-green agency aesthetic) and dark mode (deep slate-green styling) toggle support, preserving accessibility across both schemes.
 - **Mathematical Calculation Model**: Math calculation engine (`emission-factors.ts`) backed by IPCC/EPA grid factors for Transportation, Home Energy, Food, and Waste.
 
 ---

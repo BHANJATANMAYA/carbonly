@@ -29,8 +29,8 @@ vi.mock('framer-motion', () => ({
 
 describe('App Routing Layout', () => {
   it('renders Landing page by default', () => {
-    // Clear user state
-    useAppStore.setState({ user: null });
+    // Clear user state and ensure loading is resolved
+    useAppStore.setState({ user: null, loading: false });
     
     render(<App />);
     

@@ -72,14 +72,14 @@ export const Goals: React.FC = () => {
       <div className="absolute left-[5%] bottom-[15%] w-[200px] h-[200px] rounded-full bg-emerald-500/5 blur-3xl pointer-events-none float-anim" style={{ animationDelay: '-2s' }} />
 
       {/* Page Header */}
-      <div className="flex flex-wrap items-center justify-between gap-6 border-b border-white/5 pb-6 relative z-10">
+      <div className="flex flex-wrap items-center justify-between gap-6 border-b border-border pb-6 relative z-10">
         <div className="space-y-2">
           <span className="text-[10px] font-bold uppercase tracking-widest text-primary block">
             🎯 Carbon Reduction
           </span>
-          <h1 className="text-4xl sm:text-5xl font-black tracking-tighter leading-[0.9] font-heading text-white">
+          <h1 className="text-4xl sm:text-5xl font-black tracking-tighter leading-[0.9] font-heading text-heading">
             GOALS & <br />
-            <span className="text-stroke">CHALLENGES.</span>
+            <span className="text-stroke-dark">CHALLENGES.</span>
           </h1>
           <p className="text-xs text-muted-foreground font-medium">Actionable steps to lock down your carbon emissions</p>
         </div>
@@ -89,7 +89,7 @@ export const Goals: React.FC = () => {
           className="sohub-pill-btn text-white group py-1.5 pr-1.5 pl-6"
         >
           <span className="font-bold text-xs uppercase tracking-wider">Create Goal</span>
-          <span className="sohub-pill-btn-icon text-white bg-slate-950/40">
+          <span className="sohub-pill-btn-icon text-white bg-white/20">
             <Plus size={16} />
           </span>
         </button>
@@ -99,14 +99,14 @@ export const Goals: React.FC = () => {
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md animate-fadeIn">
           <div 
-            className="w-full max-w-md glass-panel rounded-[2.5rem] p-8 border border-white/5 shadow-glass space-y-6 bg-slate-950/95"
+            className="w-full max-w-md glass-panel rounded-[2.5rem] p-8 border border-border shadow-glass space-y-6 bg-card"
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-title"
           >
             <div className="space-y-2">
               <span className="text-[10px] font-bold uppercase tracking-widest text-primary block">New Target</span>
-              <h2 id="modal-title" className="text-2xl font-black font-heading text-white tracking-tight">Create Goal</h2>
+              <h2 id="modal-title" className="text-2xl font-black font-heading text-heading tracking-tight">Create Goal</h2>
             </div>
             
             <form onSubmit={handleCreateGoal} className="space-y-5">
@@ -118,7 +118,7 @@ export const Goals: React.FC = () => {
                   id="goalTitle"
                   type="text"
                   required
-                  className="w-full bg-white/5 border border-white/5 focus:border-primary/50 focus:ring-primary/20 rounded-2xl px-4 py-3 text-sm placeholder-muted-foreground focus:outline-none focus:ring-2 text-foreground transition-all shadow-inner"
+                  className="w-full bg-surface border border-border focus:border-primary/50 focus:ring-primary/20 rounded-2xl px-4 py-3 text-sm placeholder-muted-foreground focus:outline-none focus:ring-2 text-heading transition-all shadow-inner"
                   placeholder="e.g., Cycle to office, Turn AC off"
                   value={goalTitle}
                   onChange={(e) => setGoalTitle(e.target.value)}
@@ -132,14 +132,14 @@ export const Goals: React.FC = () => {
                 <div className="relative">
                   <select
                     id="goalCategory"
-                    className="w-full bg-slate-950 border border-white/5 focus:border-primary/50 focus:ring-primary/20 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:ring-2 text-foreground transition-all appearance-none cursor-pointer"
+                    className="w-full bg-surface border border-border focus:border-primary/50 focus:ring-primary/20 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:ring-2 text-heading transition-all appearance-none cursor-pointer"
                     value={goalCategory}
                     onChange={(e) => setGoalCategory(e.target.value as any)}
                   >
-                    <option value="transport" className="bg-slate-900">Transportation</option>
-                    <option value="electricity" className="bg-slate-900">Home Energy</option>
-                    <option value="food" className="bg-slate-900">Diet & Meals</option>
-                    <option value="waste" className="bg-slate-900">Waste Management</option>
+                    <option value="transport" className="bg-card">Transportation</option>
+                    <option value="electricity" className="bg-card">Home Energy</option>
+                    <option value="food" className="bg-card">Diet & Meals</option>
+                    <option value="waste" className="bg-card">Waste Management</option>
                   </select>
                   <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-muted-foreground">
                     <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
@@ -149,7 +149,7 @@ export const Goals: React.FC = () => {
                 </div>
               </div>
 
-              <div className="space-y-3 bg-white/2 border border-white/5 p-4 rounded-2xl transition-all hover:bg-white/5">
+              <div className="space-y-3 bg-surface border border-border p-4 rounded-2xl transition-all hover:bg-surface/80">
                 <div className="flex justify-between items-center text-xs">
                   <label htmlFor="targetKg" className="font-semibold text-muted-foreground uppercase tracking-wider">Target Reduction</label>
                   <span className="bg-primary/10 text-primary font-bold px-3 py-1 rounded-full border border-primary/25">{targetKg} kg CO₂</span>
@@ -174,23 +174,23 @@ export const Goals: React.FC = () => {
                   id="deadline"
                   type="date"
                   required
-                  className="w-full bg-white/5 border border-white/5 focus:border-primary/50 focus:ring-primary/20 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:ring-2 text-foreground cursor-pointer"
+                  className="w-full bg-surface border border-border focus:border-primary/50 focus:ring-primary/20 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:ring-2 text-heading cursor-pointer"
                   value={deadline}
                   onChange={(e) => setDeadline(e.target.value)}
                 />
               </div>
 
-              <div className="flex gap-4 pt-4 border-t border-white/5">
+              <div className="flex gap-4 pt-4 border-t border-border">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="flex-1 bg-white/5 hover:bg-white/10 text-muted-foreground font-semibold py-3 rounded-2xl transition-all text-xs border border-white/5 uppercase tracking-wider"
+                  className="flex-1 bg-surface hover:bg-surface/80 text-heading font-semibold py-3 rounded-2xl transition-all text-xs border border-border uppercase tracking-wider"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 bg-primary hover:bg-primary/80 text-primary-foreground font-bold py-3 rounded-2xl transition-all shadow-neon-green text-xs uppercase tracking-wider"
+                  className="flex-1 bg-primary hover:bg-primary/80 text-primary-foreground font-bold py-3 rounded-2xl transition-all shadow-md text-xs uppercase tracking-wider"
                 >
                   Create Goal
                 </button>
@@ -202,12 +202,12 @@ export const Goals: React.FC = () => {
 
       {/* Grid: Active Goals */}
       <section className="space-y-6 relative z-10">
-        <h2 className="text-xl font-bold font-heading text-white flex items-center gap-2">
+        <h2 className="text-xl font-bold font-heading text-heading flex items-center gap-2">
           <Target size={20} className="text-primary" /> Active Carbon Goals
         </h2>
 
         {goals.length === 0 ? (
-          <div className="glass-panel rounded-[2rem] p-8 text-center border border-white/5 text-muted-foreground text-xs space-y-3">
+          <div className="glass-panel rounded-[2rem] p-8 text-center border border-border text-muted-foreground text-xs space-y-3">
             <p>You have no active goals. Setting custom reduction goals boosts motivation!</p>
             <button
               onClick={() => setModalOpen(true)}
@@ -223,7 +223,7 @@ export const Goals: React.FC = () => {
               const remainingVal = goal.targetReductionKg - goal.currentProgressKg;
 
               return (
-                <div key={goal.id} className="glass-panel glass-panel-hover rounded-[2rem] p-6 border border-white/5 flex flex-col justify-between space-y-5 shadow-glass-sm relative overflow-hidden">
+                <div key={goal.id} className="glass-panel glass-panel-hover rounded-[2rem] p-6 border border-border flex flex-col justify-between space-y-5 shadow-glass-sm relative overflow-hidden">
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
                       <span className="text-[9px] font-bold text-primary uppercase tracking-widest bg-primary/10 rounded-full px-3 py-1 border border-primary/20">
@@ -231,7 +231,7 @@ export const Goals: React.FC = () => {
                       </span>
                       <span className="text-[10px] text-muted-foreground font-medium">Until {goal.deadline}</span>
                     </div>
-                    <h3 className="text-base font-bold text-white font-heading">{goal.title}</h3>
+                    <h3 className="text-base font-bold text-heading font-heading">{goal.title}</h3>
                   </div>
 
                   {/* Progress bar */}
@@ -240,30 +240,30 @@ export const Goals: React.FC = () => {
                       <span className="text-muted-foreground">Progress</span>
                       <span className="text-primary">{progressPercent}% ({goal.currentProgressKg}/{goal.targetReductionKg} kg saved)</span>
                     </div>
-                    <div className="w-full bg-white/5 h-2 rounded-full overflow-hidden border border-white/5">
-                      <div className="bg-primary h-full rounded-full transition-all duration-500 shadow-neon-green" style={{ width: `${progressPercent}%` }} />
+                    <div className="w-full bg-surface h-2 rounded-full overflow-hidden border border-border">
+                      <div className="bg-primary h-full rounded-full transition-all duration-500" style={{ width: `${progressPercent}%` }} />
                     </div>
                   </div>
 
                   {/* Goal Actions */}
                   {goal.completed ? (
-                    <div className="flex items-center gap-2 text-emerald-400 font-bold text-xs py-3 bg-emerald-500/10 rounded-2xl justify-center border border-emerald-500/20 uppercase tracking-wider shadow-neon-emerald/5">
+                    <div className="flex items-center gap-2 text-emerald-600 font-bold text-xs py-3 bg-emerald-500/10 rounded-2xl justify-center border border-emerald-500/20 uppercase tracking-wider">
                       <CheckCircle size={15} /> Goal Completed! (+100 GP)
                     </div>
                   ) : (
-                    <div className="flex items-center gap-3 pt-3 border-t border-white/5">
+                    <div className="flex items-center gap-3 pt-3 border-t border-border">
                       <input
                         type="number"
                         min="1"
                         max={remainingVal}
-                        className="w-20 bg-slate-950/50 border border-white/5 rounded-xl px-2.5 py-2 text-xs text-center focus:outline-none focus:border-primary/50 text-foreground font-semibold"
+                        className="w-20 bg-surface border border-border rounded-xl px-2.5 py-2 text-xs text-center focus:outline-none focus:border-primary/50 text-heading font-semibold"
                         placeholder="kg"
                         value={progressUpdates[goal.id] || ''}
                         onChange={(e) => setProgressUpdates({ ...progressUpdates, [goal.id]: Number(e.target.value) })}
                       />
                       <button
                         onClick={() => handleUpdateProgress(goal.id)}
-                        className="flex-1 bg-white/5 hover:bg-white/10 border border-white/5 text-[10px] font-bold uppercase tracking-widest text-foreground py-2 rounded-xl transition-all"
+                        className="flex-1 bg-surface hover:bg-surface/80 border border-border text-[10px] font-bold uppercase tracking-widest text-heading py-2 rounded-xl transition-all"
                       >
                         Log Savings
                       </button>
@@ -278,8 +278,8 @@ export const Goals: React.FC = () => {
 
       {/* Section: Gamified Challenges */}
       <section className="space-y-6 relative z-10">
-        <h2 className="text-xl font-bold font-heading text-white flex items-center gap-2">
-          <Award size={20} className="text-yellow-400" /> Sustainability Challenges
+        <h2 className="text-xl font-bold font-heading text-heading flex items-center gap-2">
+          <Award size={20} className="text-yellow-500" /> Sustainability Challenges
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -287,9 +287,9 @@ export const Goals: React.FC = () => {
             const calLink = getChallengeCalendarLink(challenge.title, challenge.durationDays);
 
             return (
-              <div key={challenge.id} className="glass-panel glass-panel-hover rounded-[2rem] p-6 border border-white/5 flex flex-col justify-between space-y-5 shadow-glass-sm relative overflow-hidden">
+              <div key={challenge.id} className="glass-panel glass-panel-hover rounded-[2rem] p-6 border border-border flex flex-col justify-between space-y-5 shadow-glass-sm relative overflow-hidden">
                 {challenge.completed && (
-                  <div className="absolute top-0 right-0 bg-emerald-500 text-slate-950 font-black text-[9px] px-3.5 py-1.5 rounded-bl-2xl uppercase tracking-wider flex items-center gap-1 shadow-neon-emerald/10">
+                  <div className="absolute top-0 right-0 bg-emerald-500 text-primary-foreground font-black text-[9px] px-3.5 py-1.5 rounded-bl-2xl uppercase tracking-wider flex items-center gap-1">
                     <CheckCircle size={11} fill="currentColor" /> Completed
                   </div>
                 )}
@@ -299,20 +299,20 @@ export const Goals: React.FC = () => {
                     <span className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">
                       {challenge.durationDays}-Day Challenge
                     </span>
-                    <span className="text-[10px] font-extrabold text-yellow-400 uppercase tracking-widest bg-yellow-400/5 px-2.5 py-0.5 rounded-full border border-yellow-400/10">
+                    <span className="text-[10px] font-extrabold text-yellow-600 uppercase tracking-widest bg-yellow-400/10 px-2.5 py-0.5 rounded-full border border-yellow-400/20">
                       +{challenge.pointsReward} GP
                     </span>
                   </div>
                   
-                  <h3 className="text-base font-bold text-white font-heading">{challenge.title}</h3>
+                  <h3 className="text-base font-bold text-heading font-heading">{challenge.title}</h3>
                   <p className="text-xs text-muted-foreground leading-relaxed font-medium">{challenge.description}</p>
                 </div>
 
-                <div className="flex gap-3 pt-4 border-t border-white/5 text-[10px] font-bold uppercase tracking-widest">
+                <div className="flex gap-3 pt-4 border-t border-border text-[10px] font-bold uppercase tracking-widest">
                   {!challenge.joined ? (
                     <button
                       onClick={() => handleJoinChallenge(challenge.id, challenge.title)}
-                      className="flex-1 bg-primary hover:bg-primary/80 text-primary-foreground py-2.5 rounded-xl transition-all shadow-neon-green"
+                      className="flex-1 bg-primary hover:bg-primary/80 text-primary-foreground py-2.5 rounded-xl transition-all"
                     >
                       Join Challenge
                     </button>
@@ -322,7 +322,7 @@ export const Goals: React.FC = () => {
                         href={calLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center justify-center gap-1.5 bg-white/5 hover:bg-white/10 border border-white/5 text-foreground px-4 py-2.5 rounded-xl transition-all"
+                        className="flex items-center justify-center gap-1.5 bg-surface hover:bg-surface/80 border border-border text-heading px-4 py-2.5 rounded-xl transition-all"
                         title="Add reminder to Google Calendar"
                       >
                         <Calendar size={14} /> Calendar
@@ -336,7 +336,7 @@ export const Goals: React.FC = () => {
                       </button>
                     </>
                   ) : (
-                    <div className="w-full text-center text-xs text-emerald-400 bg-emerald-500/5 border border-emerald-500/10 py-2.5 rounded-xl font-bold uppercase tracking-wider">
+                    <div className="w-full text-center text-xs text-emerald-600 bg-emerald-500/10 border border-emerald-500/20 py-2.5 rounded-xl font-bold uppercase tracking-wider">
                       Claimed successfully! Streak incremented.
                     </div>
                   )}

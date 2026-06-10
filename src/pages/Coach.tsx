@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useAppStore } from '@/store/useAppStore';
 import { streamCoachResponse } from '@/lib/gemini';
 import type { ChatMessage } from '@/lib/gemini';
-import { translateText } from '@/services/translationService';
+
 import { analyzeQueryIntent, logAnalyticsEvent } from '@/services/analyticsService';
 import { sanitizeFull } from '@/utils/sanitize';
 import { checkRateLimit } from '@/utils/rateLimit';
@@ -103,16 +103,7 @@ export const Coach: React.FC = () => {
         });
       }
 
-      // 5. If user's language is not English, translate the final response in real-time!
-      const userLang = user?.language || 'en';
-      if (userLang !== 'en') {
-        const translatedText = await translateText(accumulatedResponse, userLang);
-        setMessages((prev) => {
-          const updated = [...prev];
-          updated[coachMsgIndex] = { role: 'model', content: translatedText };
-          return updated;
-        });
-      }
+
 
     } catch (error) {
       console.error('Gemini error:', error);
@@ -141,7 +132,7 @@ export const Coach: React.FC = () => {
       <div className="absolute left-[5%] bottom-[10%] w-[150px] h-[150px] rounded-full bg-emerald-500/5 blur-3xl pointer-events-none float-anim" style={{ animationDelay: '-2s' }} />
 
       {/* Coach Header */}
-      <div className="flex items-center justify-between border-b border-white/5 pb-4 mb-6 relative z-10">
+      <div className="flex items-center justify-between border-b border-border pb-4 mb-6 relative z-10">
         <div className="flex items-center gap-3">
           <div className="bg-primary/10 p-2.5 rounded-xl text-primary border border-primary/20 shadow-neon-green/10">
             <Sparkles size={20} fill="currentColor" />
@@ -150,13 +141,13 @@ export const Coach: React.FC = () => {
             <span className="text-[10px] font-bold uppercase tracking-widest text-primary block leading-none mb-1">
               💬 AI Assistant
             </span>
-            <h1 className="text-2xl font-black font-heading text-white tracking-tight">AI Carbon Coach</h1>
+            <h1 className="text-2xl font-black font-heading text-heading tracking-tight">AI Carbon Coach</h1>
           </div>
         </div>
         
         <button
           onClick={clearChat}
-          className="p-2.5 text-muted-foreground hover:text-destructive hover:bg-white/5 rounded-xl transition-all border border-transparent hover:border-white/5"
+          className="p-2.5 text-muted-foreground hover:text-destructive hover:bg-surface rounded-xl transition-all border border-transparent hover:border-border"
           title="Clear Chat History"
           aria-label="Clear chat history"
         >
@@ -173,7 +164,7 @@ export const Coach: React.FC = () => {
               <button
                 key={prompt}
                 onClick={() => handleSendMessage(prompt)}
-                className="text-[10px] text-muted-foreground hover:text-primary hover:border-primary/30 bg-white/2 border border-white/5 rounded-full px-4 py-2 transition-all text-left font-bold uppercase tracking-wider hover:scale-105 duration-300"
+                className="text-[10px] text-muted-foreground hover:text-primary hover:border-primary/30 bg-surface border border-border rounded-full px-4 py-2 transition-all text-left font-bold uppercase tracking-wider hover:scale-105 duration-300"
               >
                 {prompt}
               </button>
@@ -200,7 +191,7 @@ export const Coach: React.FC = () => {
               className={`flex items-start gap-3.5 ${isModel ? 'justify-start' : 'justify-end'}`}
             >
               {isModel && (
-                <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center flex-shrink-0 shadow-neon-emerald/10">
+                <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 flex items-center justify-center flex-shrink-0">
                   <Bot size={18} />
                 </div>
               )}
@@ -208,8 +199,8 @@ export const Coach: React.FC = () => {
               <div
                 className={`max-w-[80%] rounded-[1.5rem] px-5 py-3.5 text-sm leading-relaxed ${
                   isModel
-                    ? 'glass-panel text-foreground border border-white/5 shadow-glass-sm bg-slate-900/20'
-                    : 'bg-primary text-primary-foreground font-bold self-end shadow-neon-green/20'
+                    ? 'glass-panel text-heading border border-border shadow-glass bg-card'
+                    : 'bg-primary text-primary-foreground font-bold self-end'
                 }`}
               >
                 {/* Clean paragraph formatting for markdown/plain responses */}
@@ -230,10 +221,10 @@ export const Coach: React.FC = () => {
         })}
         {loading && (
           <div className="flex items-start gap-3.5">
-            <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center flex-shrink-0 animate-pulse">
+            <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 flex items-center justify-center flex-shrink-0 animate-pulse">
               <Bot size={18} />
             </div>
-            <div className="glass-panel text-muted-foreground text-xs italic rounded-2xl px-5 py-3 flex items-center gap-2 border border-white/5 bg-slate-900/10">
+            <div className="glass-panel text-muted-foreground text-xs italic rounded-2xl px-5 py-3 flex items-center gap-2 border border-border bg-card">
               <RefreshCw size={12} className="animate-spin text-primary" />
               <span>Coach is analyzing your profile...</span>
             </div>
@@ -248,11 +239,11 @@ export const Coach: React.FC = () => {
           e.preventDefault();
           handleSendMessage(inputValue);
         }}
-        className="relative flex items-center border border-white/5 focus-within:border-primary/50 rounded-2xl bg-white/5 focus-within:ring-primary/25 focus-within:ring-2 overflow-hidden transition-all pr-2 relative z-10"
+        className="relative flex items-center border border-border focus-within:border-primary/50 rounded-2xl bg-surface focus-within:ring-primary/25 focus-within:ring-2 overflow-hidden transition-all pr-2 relative z-10"
       >
         <input
           type="text"
-          className="flex-1 bg-transparent px-4 py-3.5 text-sm focus:outline-none text-foreground placeholder-muted-foreground"
+          className="flex-1 bg-transparent px-4 py-3.5 text-sm focus:outline-none text-heading placeholder-muted-foreground"
           placeholder="Ask about your emissions or energy reduction tips..."
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}

@@ -4,6 +4,7 @@ import { firebaseAuth, GoogleAuthProvider } from '@/lib/firebase';
 import { useAppStore } from '@/store/useAppStore';
 import { logCustomEvent } from '@/services/analyticsGa';
 import { LogIn, Mail, Lock, ShieldAlert } from 'lucide-react';
+import { Logo } from '@/components/layout/Logo';
 
 export const Login: React.FC = () => {
   const navigate = useNavigate();
@@ -69,18 +70,37 @@ export const Login: React.FC = () => {
 
   return (
     <div className="relative min-h-[80vh] flex justify-center items-center py-12 px-4 overflow-hidden">
-      {/* Floating background graphics */}
-      <div className="absolute left-[10%] top-[15%] w-[220px] h-[220px] rounded-full bg-primary/10 blur-3xl pointer-events-none float-anim" />
-      <div className="absolute right-[10%] bottom-[15%] w-[280px] h-[280px] rounded-full bg-emerald-500/5 blur-3xl pointer-events-none float-anim" style={{ animationDelay: '-3s' }} />
+      {/* ── LAYER 2: Giant dark brand word ── */}
+      <div className="absolute inset-x-0 top-[12%] flex items-start justify-center pointer-events-none select-none overflow-hidden z-0">
+        <span
+          className="font-heading font-black lowercase leading-none whitespace-nowrap text-heading opacity-[0.06]"
+          style={{ fontSize: 'clamp(120px, 22vw, 360px)', letterSpacing: '-0.05em' }}
+        >
+          carbonly
+        </span>
+      </div>
 
-      <div className="w-full max-w-md glass-panel rounded-[2.5rem] p-8 md:p-10 border border-white/5 shadow-glass space-y-8 bg-slate-900/40 relative z-10 hover:border-primary/20 transition-all duration-500">
+      {/* ── LAYER 1: Logo — floating background ── */}
+      <div className="absolute right-[5%] md:right-[15%] top-[8%] pointer-events-none z-0">
+        <div className="float-anim pointer-events-auto transition-transform duration-500 hover:scale-105">
+          <Logo
+            className="w-[180px] h-[180px] sm:w-[280px] sm:h-[280px] md:w-[450px] md:h-[450px] drop-shadow-[0_20px_50px_rgba(126,217,87,0.18)] opacity-15 sm:opacity-40 md:opacity-75"
+          />
+        </div>
+      </div>
+
+      {/* Floating background graphics */}
+      <div className="absolute left-[5%] top-[20%] w-[250px] h-[250px] rounded-full bg-primary/10 blur-3xl pointer-events-none float-anim" style={{ animationDelay: '-1s' }} />
+      <div className="absolute right-[5%] bottom-[10%] w-[300px] h-[300px] rounded-full bg-accent/10 blur-3xl pointer-events-none float-anim" style={{ animationDelay: '-4s' }} />
+
+      <div className="w-full max-w-md glass-panel rounded-[2.5rem] p-8 md:p-10 shadow-glass space-y-8 relative z-10 hover:border-primary/20 transition-all duration-500">
         <div className="space-y-3">
           <span className="text-[10px] font-bold uppercase tracking-widest text-primary block">
             🔒 Secure Access
           </span>
-          <h1 className="text-4xl sm:text-5xl font-black tracking-tighter leading-[0.9] font-heading text-white">
+          <h1 className="text-4xl sm:text-5xl font-black tracking-tighter leading-[0.9] font-heading text-heading">
             WELCOME <br />
-            <span className="text-stroke">BACK.</span>
+            <span className="text-stroke-dark">BACK.</span>
           </h1>
           <p className="text-xs text-muted-foreground font-medium">Sign in to track your green progress</p>
         </div>
@@ -105,7 +125,7 @@ export const Login: React.FC = () => {
                 id="email"
                 type="email"
                 required
-                className="w-full bg-white/5 border border-white/5 focus:border-primary/50 focus:ring-primary/20 rounded-2xl pl-11 pr-4 py-3 text-sm placeholder-muted-foreground focus:outline-none focus:ring-2 text-foreground transition-all shadow-inner"
+                className="w-full bg-surface border border-border focus:border-primary/50 focus:ring-primary/20 rounded-2xl pl-11 pr-4 py-3 text-sm placeholder-muted-foreground focus:outline-none focus:ring-2 text-heading transition-all shadow-inner"
                 placeholder="your@email.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -126,7 +146,7 @@ export const Login: React.FC = () => {
                 id="password"
                 type="password"
                 required
-                className="w-full bg-white/5 border border-white/5 focus:border-primary/50 focus:ring-primary/20 rounded-2xl pl-11 pr-4 py-3 text-sm placeholder-muted-foreground focus:outline-none focus:ring-2 text-foreground transition-all shadow-inner"
+                className="w-full bg-surface border border-border focus:border-primary/50 focus:ring-primary/20 rounded-2xl pl-11 pr-4 py-3 text-sm placeholder-muted-foreground focus:outline-none focus:ring-2 text-heading transition-all shadow-inner"
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -141,7 +161,7 @@ export const Login: React.FC = () => {
             disabled={loading}
           >
             <span className="font-bold text-xs uppercase tracking-wider">{loading ? 'Logging in...' : 'Sign In'}</span>
-            <span className="sohub-pill-btn-icon text-white bg-slate-950/40">
+            <span className="sohub-pill-btn-icon text-white bg-white/20">
               <LogIn size={16} />
             </span>
           </button>
@@ -149,9 +169,9 @@ export const Login: React.FC = () => {
 
         <div className="relative flex items-center justify-center my-6">
           <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-white/5"></div>
+            <div className="w-full border-t border-border"></div>
           </div>
-          <span className="relative bg-[#0d131f] px-3 text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
+          <span className="relative bg-card px-3 text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
             Or continue with
           </span>
         </div>
@@ -159,7 +179,7 @@ export const Login: React.FC = () => {
         <button
           onClick={handleGoogleLogin}
           type="button"
-          className="w-full bg-white/5 hover:bg-white/10 text-foreground border border-white/5 hover:border-white/10 font-semibold py-3 rounded-2xl transition-all flex items-center justify-center gap-2 text-xs uppercase tracking-wider"
+          className="w-full bg-surface hover:bg-surface/80 text-heading border border-border hover:border-border font-semibold py-3 rounded-2xl transition-all flex items-center justify-center gap-2 text-xs uppercase tracking-wider"
           disabled={loading}
         >
           <svg className="w-4 h-4 mr-1" viewBox="0 0 24 24" fill="currentColor">

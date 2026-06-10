@@ -60,13 +60,13 @@ export const Profile: React.FC = () => {
       <div className="absolute right-[10%] bottom-[10%] w-[200px] h-[200px] rounded-full bg-emerald-500/5 blur-3xl pointer-events-none float-anim" style={{ animationDelay: '-3s' }} />
 
       {/* Profile Header */}
-      <div className="border-b border-white/5 pb-6 relative z-10 space-y-2">
+      <div className="border-b border-border pb-6 relative z-10 space-y-2">
         <span className="text-[10px] font-bold uppercase tracking-widest text-primary block">
           👤 Eco Account
         </span>
-        <h1 className="text-4xl sm:text-5xl font-black tracking-tighter leading-[0.9] font-heading text-white">
+        <h1 className="text-4xl sm:text-5xl font-black tracking-tighter leading-[0.9] font-heading text-heading">
           USER <br />
-          <span className="text-stroke">PROFILE.</span>
+          <span className="text-stroke-dark">PROFILE.</span>
         </h1>
         <p className="text-xs text-muted-foreground font-medium">Monitor levels, unlocked badges, and footprint logs history</p>
       </div>
@@ -75,29 +75,29 @@ export const Profile: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 relative z-10">
           {/* Left Column: Progress & Stats */}
           <div className="lg:col-span-1 space-y-6">
-            <div className="glass-panel glass-panel-hover rounded-[2.5rem] p-6 md:p-8 border border-white/5 shadow-glass flex flex-col items-center text-center space-y-5">
+            <div className="glass-panel glass-panel-hover rounded-[2.5rem] p-6 md:p-8 border border-border shadow-glass flex flex-col items-center text-center space-y-5">
               <div className="relative">
-                <div className="w-24 h-24 rounded-full bg-primary/15 text-primary border border-primary/30 shadow-neon-green flex items-center justify-center font-black text-4xl font-heading animate-pulse-glow">
+                <div className="w-24 h-24 rounded-full bg-primary/15 text-primary border border-primary/30 shadow-sm flex items-center justify-center font-black text-4xl font-heading animate-pulse-glow">
                   {user.displayName.charAt(0).toUpperCase()}
                 </div>
-                <div className="absolute -bottom-1 -right-1 bg-yellow-400 text-slate-950 font-black text-xs w-7 h-7 rounded-full flex items-center justify-center border-2 border-slate-950 shadow-md">
+                <div className="absolute -bottom-1 -right-1 bg-yellow-400 text-slate-950 font-black text-xs w-7 h-7 rounded-full flex items-center justify-center border-2 border-card shadow-md">
                   {user.level}
                 </div>
               </div>
 
               <div className="space-y-1">
-                <h2 className="text-2xl font-black font-heading text-white tracking-tight leading-none">{user.displayName}</h2>
+                <h2 className="text-2xl font-black font-heading text-heading tracking-tight leading-none">{user.displayName}</h2>
                 <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block">{user.email}</span>
               </div>
 
-              <div className="w-full bg-white/2 border border-white/5 rounded-2xl p-4 text-left space-y-3.5">
+              <div className="w-full bg-surface border border-border rounded-2xl p-4 text-left space-y-3.5">
                 <div className="flex justify-between text-[10px] font-bold uppercase tracking-widest">
                   <span className="text-muted-foreground">Level Progress</span>
                   <span className="text-primary">{getLevelProgress()}%</span>
                 </div>
                 
-                <div className="w-full bg-white/5 h-2 rounded-full overflow-hidden border border-white/5">
-                  <div className="bg-primary h-full rounded-full transition-all duration-500 shadow-neon-green" style={{ width: `${getLevelProgress()}%` }} />
+                <div className="w-full bg-surface h-2 rounded-full overflow-hidden border border-border">
+                  <div className="bg-primary h-full rounded-full transition-all duration-500" style={{ width: `${getLevelProgress()}%` }} />
                 </div>
 
                 <div className="flex justify-between text-[10px] font-bold uppercase tracking-wider text-muted-foreground/80 pt-1">
@@ -107,12 +107,12 @@ export const Profile: React.FC = () => {
               </div>
 
               <div className="grid grid-cols-2 gap-4 w-full text-[10px] font-bold uppercase tracking-widest text-muted-foreground pt-1">
-                <div className="bg-white/2 border border-white/5 rounded-2xl p-4 flex flex-col items-center gap-1">
-                  <span className="text-2xl font-black text-white font-heading leading-none">{user.greenPoints}</span>
+                <div className="bg-surface border border-border rounded-2xl p-4 flex flex-col items-center gap-1">
+                  <span className="text-2xl font-black text-heading font-heading leading-none">{user.greenPoints}</span>
                   <span>Total GP</span>
                 </div>
-                <div className="bg-white/2 border border-white/5 rounded-2xl p-4 flex flex-col items-center gap-1">
-                  <span className="text-2xl font-black text-white font-heading leading-none">{user.streak} days</span>
+                <div className="bg-surface border border-border rounded-2xl p-4 flex flex-col items-center gap-1">
+                  <span className="text-2xl font-black text-heading font-heading leading-none">{user.streak} days</span>
                   <span>Streak</span>
                 </div>
               </div>
@@ -121,9 +121,9 @@ export const Profile: React.FC = () => {
 
           {/* Right Column: Badges Showcase */}
           <div className="lg:col-span-2 space-y-6">
-            <div className="glass-panel rounded-[2.5rem] p-6 md:p-8 border border-white/5 space-y-5">
-              <h2 className="text-lg font-bold font-heading text-white flex items-center gap-2">
-                <Award size={20} className="text-yellow-400" /> Badges Showcase
+            <div className="glass-panel rounded-[2.5rem] p-6 md:p-8 border border-border space-y-5">
+              <h2 className="text-lg font-bold font-heading text-heading flex items-center gap-2">
+                <Award size={20} className="text-yellow-500" /> Badges Showcase
               </h2>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -134,11 +134,11 @@ export const Profile: React.FC = () => {
                       key={badge.id}
                       className={`flex gap-3.5 items-start p-4 rounded-[1.75rem] border transition-all duration-500 ${
                         isUnlocked 
-                          ? 'bg-primary/5 border-primary/20 text-white shadow-neon-green/5' 
-                          : 'bg-white/2 border-white/5 text-muted-foreground opacity-35'
+                          ? 'bg-surface border-primary text-heading shadow-sm' 
+                          : 'bg-surface/40 border-border text-muted-foreground opacity-45'
                       }`}
                     >
-                      <div className={`p-2.5 rounded-xl flex-shrink-0 text-xl ${isUnlocked ? 'bg-primary/10 border border-primary/20' : 'bg-white/5'}`}>
+                      <div className={`p-2.5 rounded-xl flex-shrink-0 text-xl ${isUnlocked ? 'bg-primary/10 border border-primary/20' : 'bg-surface'}`}>
                         {badge.name.split(' ')[0]}
                       </div>
                       <div className="space-y-1">
@@ -155,7 +155,7 @@ export const Profile: React.FC = () => {
           </div>
         </div>
       ) : (
-        <div className="glass-panel rounded-[2.5rem] p-8 text-center border border-white/5 text-muted-foreground text-xs relative z-10">
+        <div className="glass-panel rounded-[2.5rem] p-8 text-center border border-border text-muted-foreground text-xs relative z-10">
           <p>Please log in or sign up to view your profile and achievements.</p>
         </div>
       )}
@@ -163,13 +163,13 @@ export const Profile: React.FC = () => {
       {/* History Log section */}
       <section className="space-y-4 relative z-10">
         <div className="flex items-center justify-between">
-          <h2 className="text-xl font-bold font-heading text-white flex items-center gap-2">
+          <h2 className="text-xl font-bold font-heading text-heading flex items-center gap-2">
             <History size={20} className="text-primary" /> Footprint Logs History
           </h2>
           {history.length > 0 && (
             <button
               onClick={handleClearHistory}
-              className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-muted-foreground hover:text-destructive transition-colors py-2 px-4 rounded-xl hover:bg-white/5 border border-transparent hover:border-white/5"
+              className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-muted-foreground hover:text-destructive transition-colors py-2 px-4 rounded-xl hover:bg-surface border border-transparent hover:border-border"
             >
               <Trash2 size={13} /> Clear History
             </button>
@@ -177,7 +177,7 @@ export const Profile: React.FC = () => {
         </div>
 
         {history.length === 0 ? (
-          <div className="glass-panel rounded-[2rem] p-8 text-center border border-white/5 text-muted-foreground text-xs">
+          <div className="glass-panel rounded-[2rem] p-8 text-center border border-border text-muted-foreground text-xs">
             No history logs found. Complete a footprint evaluation to record it here.
           </div>
         ) : (
@@ -185,10 +185,10 @@ export const Profile: React.FC = () => {
             {history.map((entry) => (
               <div 
                 key={entry.id}
-                className="glass-panel glass-panel-hover rounded-2xl p-4 md:px-6 border border-white/5 flex flex-wrap items-center justify-between gap-4 text-sm shadow-glass-sm"
+                className="glass-panel glass-panel-hover rounded-2xl p-4 md:px-6 border border-border flex flex-wrap items-center justify-between gap-4 text-sm shadow-glass-sm bg-card"
               >
                 <div>
-                  <span className="text-lg font-black text-white block font-heading leading-tight">
+                  <span className="text-lg font-black text-heading block font-heading leading-tight">
                     {entry.result.grandTotalMonthlyKg} kg CO₂e <span className="text-[11px] text-muted-foreground font-semibold">({entry.result.grandTotalYearlyTonnes} t/year)</span>
                   </span>
                   <span className="text-[10px] text-muted-foreground font-semibold uppercase tracking-wider block mt-0.5">
@@ -197,20 +197,20 @@ export const Profile: React.FC = () => {
                 </div>
 
                 <div className="flex gap-4 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                  <div className="flex flex-col items-center bg-white/2 border border-white/5 rounded-xl px-3 py-1.5 min-w-[70px]">
-                    <span className="text-emerald-400 font-extrabold text-xs">{entry.result.transport.total} kg</span>
+                  <div className="flex flex-col items-center bg-surface border border-border rounded-xl px-3 py-1.5 min-w-[70px]">
+                    <span className="text-emerald-600 font-extrabold text-xs">{entry.result.transport.total} kg</span>
                     <span>Transport</span>
                   </div>
-                  <div className="flex flex-col items-center bg-white/2 border border-white/5 rounded-xl px-3 py-1.5 min-w-[70px]">
-                    <span className="text-yellow-400 font-extrabold text-xs">{entry.result.electricity.total} kg</span>
+                  <div className="flex flex-col items-center bg-surface border border-border rounded-xl px-3 py-1.5 min-w-[70px]">
+                    <span className="text-yellow-600 font-extrabold text-xs">{entry.result.electricity.total} kg</span>
                     <span>Energy</span>
                   </div>
-                  <div className="flex flex-col items-center bg-white/2 border border-white/5 rounded-xl px-3 py-1.5 min-w-[70px]">
-                    <span className="text-blue-400 font-extrabold text-xs">{entry.result.food.total} kg</span>
+                  <div className="flex flex-col items-center bg-surface border border-border rounded-xl px-3 py-1.5 min-w-[70px]">
+                    <span className="text-blue-600 font-extrabold text-xs">{entry.result.food.total} kg</span>
                     <span>Food</span>
                   </div>
-                  <div className="flex flex-col items-center bg-white/2 border border-white/5 rounded-xl px-3 py-1.5 min-w-[70px]">
-                    <span className="text-red-400 font-extrabold text-xs">{entry.result.waste.total} kg</span>
+                  <div className="flex flex-col items-center bg-surface border border-border rounded-xl px-3 py-1.5 min-w-[70px]">
+                    <span className="text-red-600 font-extrabold text-xs">{entry.result.waste.total} kg</span>
                     <span>Waste</span>
                   </div>
                 </div>

@@ -23,6 +23,8 @@ export default {
         primary: {
           DEFAULT: "var(--primary)",
           foreground: "var(--primary-foreground)",
+          dark: "var(--primary-dark)",
+          light: "var(--primary-light)",
         },
         secondary: {
           DEFAULT: "var(--secondary)",
@@ -48,6 +50,9 @@ export default {
           DEFAULT: "var(--card)",
           foreground: "var(--card-foreground)",
         },
+        heading: "var(--heading)",
+        text: "var(--text)",
+        surface: "var(--surface)",
       },
       borderRadius: {
         lg: "var(--radius)",

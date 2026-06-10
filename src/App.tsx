@@ -14,7 +14,7 @@ import { Coach } from '@/pages/Coach';
 import { Goals } from '@/pages/Goals';
 import { Profile } from '@/pages/Profile';
 
-// Protected Route Wrapper Component
+// Protected Route Wrapper — redirects unauthenticated users to /login
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const user = useAppStore((state) => state.user);
   
@@ -22,6 +22,17 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) =
     return <Navigate to="/login" replace />;
   }
   
+  return <>{children}</>;
+};
+
+// Auth Route Wrapper — redirects already-logged-in users away from /login and /signup
+const AuthRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const user = useAppStore((state) => state.user);
+
+  if (user) {
+    return <Navigate to="/dashboard" replace />;
+  }
+
   return <>{children}</>;
 };
 
@@ -52,9 +63,18 @@ export const App: React.FC = () => {
     <BrowserRouter>
       <PageWrapper>
         <Routes>
-          <Route path="/" element={<Landing />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/signup" element={<Signup />} />
+          {/* Landing: redirect logged-in users straight to dashboard */}
+          <Route
+            path="/"
+            element={
+              <AuthRoute>
+                <Landing />
+              </AuthRoute>
+            }
+          />
+          {/* Auth pages: logged-in users bounce to /dashboard */}
+          <Route path="/login" element={<AuthRoute><Login /></AuthRoute>} />
+          <Route path="/signup" element={<AuthRoute><Signup /></AuthRoute>} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/calculator" element={<Calculator />} />
           
