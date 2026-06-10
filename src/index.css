@@ -1,0 +1,266 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #090e17;
+    --foreground: #f0f6f8;
+
+    --card: #0d131f;
+    --card-foreground: #f0f6f8;
+
+    --popover: #0a0f18;
+    --popover-foreground: #f0f6f8;
+
+    --primary: #27b7a5; /* SoHub Teal/Mint */
+    --primary-foreground: #090e17;
+
+    --secondary: #171d29;
+    --secondary-foreground: #f0f6f8;
+
+    --muted: #4e5564;
+    --muted-foreground: #9098a6;
+
+    --accent: #2ecc71;
+    --accent-foreground: #090e17;
+
+    --border: rgba(240, 246, 248, 0.06);
+    --input: rgba(240, 246, 248, 0.04);
+    --ring: #27b7a5;
+
+    --radius: 2rem; /* SoHub uses ultra rounded structures */
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(39, 183, 165, 0.08) 0px, transparent 55%),
+    radial-gradient(at 100% 100%, rgba(46, 204, 113, 0.05) 0px, transparent 55%),
+    radial-gradient(at 50% 50%, rgba(13, 19, 31, 0.7) 0px, transparent 100%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+}
+
+/* SoHub Stacking Text & Typography */
+.text-stroke {
+  -webkit-text-stroke: 1px rgba(240, 246, 248, 0.25);
+  color: transparent;
+}
+.text-stroke-dark {
+  -webkit-text-stroke: 1.5px #0d131f;
+  color: transparent;
+}
+
+/* SoHub Stacking Cards & Glass Panels */
+.glass-panel {
+  background: #0d131f;
+  border: 1px solid rgba(240, 246, 248, 0.06);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+  border-radius: 1.75rem;
+  transition: all 0.5s cubic-bezier(0.22, 0.68, 0, 1);
+}
+
+.glass-panel-hover:hover {
+  background: #111a2a;
+  border-color: rgba(39, 183, 165, 0.3);
+  box-shadow: 0 16px 48px 0 rgba(39, 183, 165, 0.12);
+  transform: translateY(-4px) scale(1.01);
+}
+
+/* SoHub capsule tags */
+.capsule-tag {
+  background-color: #161c27;
+  color: #f0f6f8;
+  padding: 0.5rem 1.25rem;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+.capsule-tag:hover {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
+/* SoHub Animated Pill Buttons */
+.sohub-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  background-color: #0d131f;
+  border: 1px solid rgba(240, 246, 248, 0.08);
+  padding: 0.35rem 0.35rem 0.35rem 1.75rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  transition: all 0.5s cubic-bezier(0.22, 0.68, 0, 1);
+}
+.sohub-pill-btn:hover {
+  transform: scale(1.05);
+  border-color: rgba(39, 183, 165, 0.4);
+  background-color: #111a2a;
+}
+.sohub-pill-btn-icon {
+  background-color: #171d29;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.5s cubic-bezier(0.22, 0.68, 0, 1);
+}
+.sohub-pill-btn:hover .sohub-pill-btn-icon {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  transform: rotate(45deg);
+}
+
+/* Floating animation */
+.float-anim {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(2deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #090e17;
+}
+::-webkit-scrollbar-thumb {
+  background: #171d29;
+  border-radius: 999px;
+  border: 2px solid #090e17;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Skip-nav style */
+.skip-to-content {
+  position: absolute;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  padding: 0.75rem 1.5rem;
+  z-index: 100;
+  border-radius: 0 0 0.5rem 0.5rem;
+  transition: top 0.2s ease;
+  font-weight: 600;
+}
+.skip-to-content:focus {
+  top: 0;
+}
+
+/* Sleek range inputs */
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  background: rgba(240, 246, 248, 0.08) !important;
+  border-radius: 999px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--primary) !important;
+  box-shadow: 0 0 10px var(--primary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+  box-shadow: 0 0 15px var(--primary);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--primary) !important;
+  box-shadow: 0 0 10px var(--primary);
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+input[type="range"]::-moz-range-thumb:hover {
+  transform: scale(1.25);
+  box-shadow: 0 0 15px var(--primary);
+}
+
+/* Custom glow utility */
+.glow-card {
+  box-shadow: 0 0 20px rgba(39, 183, 165, 0.1);
+}
+.glow-card:hover {
+  box-shadow: 0 0 30px rgba(39, 183, 165, 0.25);
+}
+
+/* Custom interactive animation details */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 12px rgba(39, 183, 165, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(39, 183, 165, 0.45);
+  }
+}
+.animate-pulse-glow {
+  animation: pulseGlow 3s infinite;
+}
+
+/* Selection check cards */
+.selection-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(240, 246, 248, 0.06);
+  border-radius: 1.25rem;
+  transition: all 0.35s cubic-bezier(0.22, 0.68, 0, 1);
+  cursor: pointer;
+}
+.selection-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(240, 246, 248, 0.12);
+}
+.selection-card.selected {
+  background: rgba(39, 183, 165, 0.08);
+  border-color: var(--primary);
+  box-shadow: 0 0 15px rgba(39, 183, 165, 0.15);
+}
+
