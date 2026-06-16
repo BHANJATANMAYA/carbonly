@@ -63,7 +63,7 @@ export const PageWrapper: React.FC<PageWrapperProps> = ({ children }) => {
         <main 
           id="main-content" 
           tabIndex={-1} 
-          className="flex-1 p-4 md:p-6 overflow-y-auto focus:outline-none focus:ring-2 focus:ring-primary/20"
+          className="flex-1 p-2 sm:p-4 md:p-6 overflow-y-auto focus:outline-none focus:ring-2 focus:ring-primary/20"
         >
           <AnimatePresence mode="wait">
             <motion.div

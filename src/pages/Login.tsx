@@ -84,7 +84,7 @@ export const Login: React.FC = () => {
       <div className="absolute right-[5%] md:right-[15%] top-[8%] pointer-events-none z-0">
         <div className="float-anim pointer-events-auto transition-transform duration-500 hover:scale-105">
           <Logo
-            className="w-[180px] h-[180px] sm:w-[280px] sm:h-[280px] md:w-[450px] md:h-[450px] drop-shadow-[0_20px_50px_rgba(126,217,87,0.18)] opacity-15 sm:opacity-40 md:opacity-75"
+            className="w-[120px] h-[120px] sm:w-[280px] sm:h-[280px] md:w-[450px] md:h-[450px] drop-shadow-[0_20px_50px_rgba(126,217,87,0.18)] opacity-15 sm:opacity-40 md:opacity-75"
           />
         </div>
       </div>
@@ -93,12 +93,12 @@ export const Login: React.FC = () => {
       <div className="absolute left-[5%] top-[20%] w-[250px] h-[250px] rounded-full bg-primary/10 blur-3xl pointer-events-none float-anim" style={{ animationDelay: '-1s' }} />
       <div className="absolute right-[5%] bottom-[10%] w-[300px] h-[300px] rounded-full bg-accent/10 blur-3xl pointer-events-none float-anim" style={{ animationDelay: '-4s' }} />
 
-      <div className="w-full max-w-md glass-panel rounded-[2.5rem] p-8 md:p-10 shadow-glass space-y-8 relative z-10 hover:border-primary/20 transition-all duration-500">
+      <div className="w-full max-w-md glass-panel rounded-[2.5rem] p-5 sm:p-8 md:p-10 shadow-glass space-y-8 relative z-10 hover:border-primary/20 transition-all duration-500">
         <div className="space-y-3">
           <span className="text-[10px] font-bold uppercase tracking-widest text-primary block">
             🔒 Secure Access
           </span>
-          <h1 className="text-4xl sm:text-5xl font-black tracking-tighter leading-[0.9] font-heading text-heading">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tighter leading-[0.9] font-heading text-heading">
             WELCOME <br />
             <span className="text-stroke-dark">BACK.</span>
           </h1>

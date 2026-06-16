@@ -89,7 +89,7 @@ h1, h2, h3, h4, h5, h6 {
   font-family: 'Outfit', sans-serif;
 }
 
-/* SoHub Stacking Text & Typography */
+/* Carbonly Stacking Text & Typography */
 .text-stroke {
   -webkit-text-stroke: 1px rgba(7, 17, 31, 0.15);
   color: transparent;
@@ -99,7 +99,7 @@ h1, h2, h3, h4, h5, h6 {
   color: transparent;
 }
 
-/* SoHub Stacking Cards & Glass Panels */
+/* Carbonly Stacking Cards & Glass Panels */
 .glass-panel {
   background: var(--card);
   border: 1px solid rgba(7, 17, 31, 0.06);
@@ -115,7 +115,7 @@ h1, h2, h3, h4, h5, h6 {
   transform: translateY(-4px) scale(1.01);
 }
 
-/* SoHub capsule tags */
+/* Carbonly capsule tags */
 .capsule-tag {
   background-color: var(--surface);
   color: var(--heading);
@@ -130,8 +130,12 @@ h1, h2, h3, h4, h5, h6 {
   background-color: var(--primary);
   color: var(--primary-foreground);
 }
+.capsule-tag:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
 
-/* SoHub Animated Pill Buttons */
+/* Carbonly Animated Pill Buttons */
 .sohub-pill-btn {
   display: inline-flex;
   align-items: center;
@@ -139,7 +143,7 @@ h1, h2, h3, h4, h5, h6 {
   background-color: var(--heading);
   color: var(--card);
   border: 1px solid rgba(7, 17, 31, 0.08);
-  padding: 0.35rem 0.35rem 0.35rem 1.75rem;
+  padding: 0.35rem 0.35rem 0.35rem 1.25rem;
   border-radius: 9999px;
   font-weight: 600;
   text-transform: uppercase;
@@ -153,6 +157,10 @@ h1, h2, h3, h4, h5, h6 {
   background-color: rgba(7, 17, 31, 0.95);
   color: #FFFFFF;
 }
+.sohub-pill-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
 .dark .sohub-pill-btn {
   background-color: var(--surface);
   color: var(--heading);
@@ -162,10 +170,14 @@ h1, h2, h3, h4, h5, h6 {
   background-color: rgba(7, 17, 31, 0.95);
   color: #FFFFFF;
 }
+.dark .sohub-pill-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
 .sohub-pill-btn-icon {
   background-color: rgba(255, 255, 255, 0.15);
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 2.25rem;
+  height: 2.25rem;
   border-radius: 9999px;
   display: flex;
   align-items: center;
@@ -176,6 +188,16 @@ h1, h2, h3, h4, h5, h6 {
   background-color: var(--primary);
   color: var(--primary-foreground);
   transform: rotate(45deg);
+}
+
+@media (min-width: 640px) {
+  .sohub-pill-btn {
+    padding: 0.35rem 0.35rem 0.35rem 1.75rem;
+  }
+  .sohub-pill-btn-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
 }
 
 /* Floating animation */
@@ -313,7 +335,7 @@ input[type="range"]::-moz-range-thumb:hover {
   box-shadow: 0 0 15px rgba(126, 217, 87, 0.15);
 }
 
-/* Custom Navbar Premium Interactive Components */
+/* Navbar Premium Interactive Components */
 .navbar-theme-toggle {
   display: flex;
   align-items: center;
@@ -330,6 +352,10 @@ input[type="range"]::-moz-range-thumb:hover {
   background-color: var(--border);
   color: var(--heading);
   transform: scale(1.05);
+}
+.navbar-theme-toggle:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 .navbar-theme-toggle:active {
   transform: scale(0.95);
@@ -351,6 +377,10 @@ input[type="range"]::-moz-range-thumb:hover {
   background-color: var(--border);
   color: var(--heading);
   transform: scale(1.02);
+}
+.navbar-chat-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 .navbar-chat-btn-icon {
   width: 1.75rem;
@@ -391,6 +421,10 @@ input[type="range"]::-moz-range-thumb:hover {
   color: var(--card);
   border-color: var(--heading);
   transform: scale(1.05);
+}
+.navbar-menu-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 .navbar-menu-btn:active {
   transform: scale(0.95);
@@ -458,6 +492,10 @@ input[type="range"]::-moz-range-thumb:hover {
 .navbar-signup-btn:hover {
   opacity: 0.9;
   transform: scale(1.05);
+}
+.navbar-signup-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 .navbar-signup-btn:active {
   transform: scale(0.95);

@@ -99,7 +99,7 @@ export const Dashboard: React.FC = () => {
           <span className="text-[10px] font-bold uppercase tracking-widest text-primary block">
             📊 Carbon Analytics
           </span>
-          <h1 className="text-4xl sm:text-5xl font-black tracking-tighter leading-[0.9] font-heading text-heading">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tighter leading-[0.9] font-heading text-heading">
             SMART CARBON <br />
             <span className="text-stroke-dark">DASHBOARD.</span>
           </h1>
@@ -131,7 +131,7 @@ export const Dashboard: React.FC = () => {
 
       {/* Grid: Key Stat Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
-        <div className="glass-panel glass-panel-hover rounded-[2rem] p-6 border border-border space-y-3 relative overflow-hidden">
+        <div className="glass-panel glass-panel-hover rounded-[2rem] p-4 sm:p-6 border border-border space-y-3 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-full blur-xl pointer-events-none" />
           <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block">Monthly Total</span>
           <div className="flex items-baseline gap-1">
@@ -143,7 +143,7 @@ export const Dashboard: React.FC = () => {
           </span>
         </div>
 
-        <div className="glass-panel glass-panel-hover rounded-[2rem] p-6 border border-border space-y-3 relative overflow-hidden">
+        <div className="glass-panel glass-panel-hover rounded-[2rem] p-4 sm:p-6 border border-border space-y-3 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-500/5 rounded-full blur-xl pointer-events-none" />
           <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block">Yearly Projection</span>
           <div className="flex items-baseline gap-1">
@@ -153,7 +153,7 @@ export const Dashboard: React.FC = () => {
           <span className="text-xs text-muted-foreground font-medium block">Estimated lifecycle sum</span>
         </div>
 
-        <div className="glass-panel glass-panel-hover rounded-[2rem] p-6 border border-border space-y-3 relative overflow-hidden">
+        <div className="glass-panel glass-panel-hover rounded-[2rem] p-4 sm:p-6 border border-border space-y-3 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-24 h-24 bg-orange-500/5 rounded-full blur-xl pointer-events-none" />
           <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block">Primary Source</span>
           <div className="flex items-baseline gap-1">
@@ -164,7 +164,7 @@ export const Dashboard: React.FC = () => {
           </span>
         </div>
 
-        <div className="glass-panel glass-panel-hover rounded-[2rem] p-6 border border-border space-y-3 relative overflow-hidden">
+        <div className="glass-panel glass-panel-hover rounded-[2rem] p-4 sm:p-6 border border-border space-y-3 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-24 h-24 bg-teal-500/5 rounded-full blur-xl pointer-events-none" />
           <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block">Eco-Equivalents</span>
           <div className="flex items-baseline gap-1">
@@ -180,7 +180,7 @@ export const Dashboard: React.FC = () => {
       {/* Grid: Charts Row 1 */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 relative z-10">
         {/* Category Breakdown (Donut) */}
-        <div className="glass-panel rounded-[2rem] p-6 md:p-8 border border-border space-y-6">
+        <div className="glass-panel rounded-[2rem] p-4 sm:p-6 md:p-8 border border-border space-y-6">
           <div className="space-y-1">
             <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block">Distribution</span>
             <h2 className="text-lg font-bold font-heading text-heading">Emission Category Breakdown</h2>
@@ -202,14 +202,14 @@ export const Dashboard: React.FC = () => {
                   ))}
                 </Pie>
                 <Tooltip 
-                  contentStyle={{ backgroundColor: '#ffffff', borderColor: 'rgba(7, 17, 31, 0.08)', borderRadius: '1rem' }}
-                  itemStyle={{ color: '#07111F' }}
+                  contentStyle={{ backgroundColor: 'var(--card)', borderColor: 'var(--border)', borderRadius: '1rem', color: 'var(--heading)' }}
+                  itemStyle={{ color: 'var(--heading)' }}
                 />
               </PieChart>
             </ResponsiveContainer>
           </div>
           {/* Legend Grid */}
-          <div className="grid grid-cols-2 gap-3 text-xs font-semibold text-muted-foreground pt-2 border-t border-border">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 text-xs font-semibold text-muted-foreground pt-2 border-t border-border">
             {pieData.map((item) => (
               <div key={item.name} className="flex items-center gap-2.5">
                 <span className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: item.color }} />
@@ -220,7 +220,7 @@ export const Dashboard: React.FC = () => {
         </div>
 
         {/* Trend Area Chart */}
-        <div className="glass-panel rounded-[2rem] p-6 md:p-8 border border-border space-y-6">
+        <div className="glass-panel rounded-[2rem] p-4 sm:p-6 md:p-8 border border-border space-y-6">
           <div className="space-y-1">
             <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block">Timeline</span>
             <h2 className="text-lg font-bold font-heading text-heading">Carbon Footprint Trend</h2>
@@ -234,11 +234,11 @@ export const Dashboard: React.FC = () => {
                     <stop offset="95%" stopColor="#7ED957" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <XAxis dataKey="name" stroke="#8C9CAE" fontSize={10} tickLine={false} />
-                <YAxis stroke="#8C9CAE" fontSize={10} tickLine={false} />
+                <XAxis dataKey="name" stroke="var(--muted-foreground)" fontSize={10} tickLine={false} />
+                <YAxis stroke="var(--muted-foreground)" fontSize={10} tickLine={false} />
                 <Tooltip 
-                  contentStyle={{ backgroundColor: '#ffffff', borderColor: 'rgba(7, 17, 31, 0.08)', borderRadius: '1rem' }}
-                  itemStyle={{ color: '#07111F' }}
+                  contentStyle={{ backgroundColor: 'var(--card)', borderColor: 'var(--border)', borderRadius: '1rem', color: 'var(--heading)' }}
+                  itemStyle={{ color: 'var(--heading)' }}
                 />
                 <Area type="monotone" dataKey="emissions" stroke="#7ED957" strokeWidth={2} fillOpacity={1} fill="url(#colorEmissions)" />
               </AreaChart>
@@ -253,7 +253,7 @@ export const Dashboard: React.FC = () => {
       {/* Grid: Charts Row 2 */}
       <div className="grid grid-cols-1 gap-6 relative z-10">
         {/* Benchmarking Bar Chart */}
-        <div className="glass-panel rounded-[2rem] p-6 md:p-8 border border-border space-y-6">
+        <div className="glass-panel rounded-[2rem] p-4 sm:p-6 md:p-8 border border-border space-y-6">
           <div className="space-y-1">
             <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block">Comparisons</span>
             <h2 className="text-lg font-bold font-heading text-heading">How You Compare (Benchmarking)</h2>
@@ -261,13 +261,13 @@ export const Dashboard: React.FC = () => {
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={benchmarkData} barGap={12}>
-                <XAxis dataKey="name" stroke="#8C9CAE" fontSize={10} tickLine={false} />
-                <YAxis stroke="#8C9CAE" fontSize={10} tickLine={false} />
+                <XAxis dataKey="name" stroke="var(--muted-foreground)" fontSize={10} tickLine={false} />
+                <YAxis stroke="var(--muted-foreground)" fontSize={10} tickLine={false} />
                 <Tooltip 
-                  contentStyle={{ backgroundColor: '#ffffff', borderColor: 'rgba(7, 17, 31, 0.08)', borderRadius: '1rem' }}
-                  itemStyle={{ color: '#07111F' }}
+                  contentStyle={{ backgroundColor: 'var(--card)', borderColor: 'var(--border)', borderRadius: '1rem', color: 'var(--heading)' }}
+                  itemStyle={{ color: 'var(--heading)' }}
                 />
-                <Legend verticalAlign="top" height={36} wrapperStyle={{ fontSize: 11, fontWeight: 600, color: '#07111F' }} />
+                <Legend verticalAlign="top" height={36} wrapperStyle={{ fontSize: 9, fontWeight: 600, color: 'var(--heading)' }} />
                 <Bar dataKey="User" fill="#7ED957" name="Your Carbon Footprint" radius={[6, 6, 0, 0]} />
                 <Bar dataKey="GlobalAverage" fill="#f59e0b" name="Global Average Limit" radius={[6, 6, 0, 0]} />
                 <Bar dataKey="SustainableLimit" fill="#3b82f6" name="Sustainable Target (IPCC)" radius={[6, 6, 0, 0]} />
@@ -277,7 +277,7 @@ export const Dashboard: React.FC = () => {
           <div className="flex items-center gap-3.5 bg-primary/10 border border-primary/20 rounded-2xl p-4 text-xs text-heading font-semibold shadow-sm">
             <Leaf size={18} fill="currentColor" className="flex-shrink-0 text-primary animate-pulse" />
             <span>
-              Your footprint is **{Math.round(displayResult.grandTotalMonthlyKg / 166.7 * 100)}%** of the sustainable climate target limit (166.7 kg/month per capita). Try setting goals to lower it.
+              Your footprint is {Math.round(displayResult.grandTotalMonthlyKg / 166.7 * 100)}% of the sustainable climate target limit (166.7 kg/month per capita). Try setting goals to lower it.
             </span>
           </div>
         </div>

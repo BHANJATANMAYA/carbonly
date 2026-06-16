@@ -126,7 +126,7 @@ export const Coach: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col h-[calc(100vh-120px)] max-w-3xl mx-auto py-4 relative px-4">
+    <div className="flex flex-col h-[70vh] md:h-[calc(100vh-120px)] max-w-3xl mx-auto py-4 relative px-3 sm:px-4">
       {/* Floating background graphics */}
       <div className="absolute right-[5%] top-[10%] w-[150px] h-[150px] rounded-full bg-primary/5 blur-3xl pointer-events-none float-anim" />
       <div className="absolute left-[5%] bottom-[10%] w-[150px] h-[150px] rounded-full bg-emerald-500/5 blur-3xl pointer-events-none float-anim" style={{ animationDelay: '-2s' }} />
@@ -197,7 +197,7 @@ export const Coach: React.FC = () => {
               )}
               
               <div
-                className={`max-w-[80%] rounded-[1.5rem] px-5 py-3.5 text-sm leading-relaxed ${
+                className={`max-w-[85%] sm:max-w-[80%] rounded-[1.5rem] px-4 sm:px-5 py-2.5 sm:py-3.5 text-sm leading-relaxed ${
                   isModel
                     ? 'glass-panel text-heading border border-border shadow-glass bg-card'
                     : 'bg-primary text-primary-foreground font-bold self-end'
@@ -244,7 +244,7 @@ export const Coach: React.FC = () => {
         <input
           type="text"
           className="flex-1 bg-transparent px-4 py-3.5 text-sm focus:outline-none text-heading placeholder-muted-foreground"
-          placeholder="Ask about your emissions or energy reduction tips..."
+          placeholder="Ask about emissions or tips..."
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
           disabled={loading}

@@ -40,7 +40,7 @@ export const Calculator: React.FC = () => {
         <span className="text-[10px] font-bold uppercase tracking-widest text-primary block">
           ⚡ 3-Minute Assessment
         </span>
-        <h1 className="text-4xl sm:text-5xl font-black tracking-tighter leading-[0.9] font-heading text-heading">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tighter leading-[0.9] font-heading text-heading">
           CARBON <br />
           <span className="text-stroke-dark">CALCULATOR.</span>
         </h1>
@@ -84,7 +84,7 @@ export const Calculator: React.FC = () => {
       </div>
 
       {/* Form Card */}
-      <form onSubmit={handleSubmit} className="w-full glass-panel rounded-[2.5rem] p-6 md:p-10 shadow-glass relative z-10 hover:border-primary/20 transition-all duration-500">
+      <form onSubmit={handleSubmit} className="w-full glass-panel rounded-[2.5rem] p-4 sm:p-6 md:p-10 shadow-glass relative z-10 hover:border-primary/20 transition-all duration-500">
         
         {/* STEP 1: TRANSPORT */}
         {step === 1 && (
@@ -126,7 +126,7 @@ export const Calculator: React.FC = () => {
               </div>
 
               <div className="space-y-3 bg-surface border border-border p-4 rounded-2xl transition-all hover:bg-surface/80 hover:border-primary/20">
-                <div className="flex justify-between items-center text-xs">
+                <div className="flex flex-wrap justify-between items-center gap-1 text-[10px] sm:text-xs">
                   <span className="font-semibold text-muted-foreground uppercase tracking-wider">Weekly Travel (Private vehicle)</span>
                   <span className="bg-primary/10 text-primary font-bold px-3 py-1 rounded-full border border-primary/25">{currentInput.weeklyKmPrivate} km</span>
                 </div>
@@ -142,7 +142,7 @@ export const Calculator: React.FC = () => {
               </div>
 
               <div className="space-y-3 bg-surface border border-border p-4 rounded-2xl transition-all hover:bg-surface/80 hover:border-primary/20">
-                <div className="flex justify-between items-center text-xs">
+                <div className="flex flex-wrap justify-between items-center gap-1 text-[10px] sm:text-xs">
                   <span className="font-semibold text-muted-foreground uppercase tracking-wider">Weekly Travel (Public Transit)</span>
                   <span className="bg-primary/10 text-primary font-bold px-3 py-1 rounded-full border border-primary/25">{currentInput.weeklyKmPublic} km</span>
                 </div>
@@ -158,7 +158,7 @@ export const Calculator: React.FC = () => {
               </div>
 
               <div className="space-y-3 bg-surface border border-border p-4 rounded-2xl transition-all hover:bg-surface/80 hover:border-primary/20">
-                <div className="flex justify-between items-center text-xs">
+                <div className="flex flex-wrap justify-between items-center gap-1 text-[10px] sm:text-xs">
                   <span className="font-semibold text-muted-foreground uppercase tracking-wider">Monthly Flight Commutes</span>
                   <span className="bg-primary/10 text-primary font-bold px-3 py-1 rounded-full border border-primary/25">{currentInput.monthlyFlightsHours} hours</span>
                 </div>
@@ -191,7 +191,7 @@ export const Calculator: React.FC = () => {
 
             <div className="space-y-5">
               <div className="space-y-3 bg-surface border border-border p-4 rounded-2xl transition-all hover:bg-surface/80 hover:border-primary/20">
-                <div className="flex justify-between items-center text-xs">
+                <div className="flex flex-wrap justify-between items-center gap-1 text-[10px] sm:text-xs">
                   <span className="font-semibold text-muted-foreground uppercase tracking-wider">Monthly Electricity Consumption</span>
                   <span className="bg-primary/10 text-primary font-bold px-3 py-1 rounded-full border border-primary/25">{currentInput.monthlyKwh} kWh</span>
                 </div>
@@ -233,7 +233,7 @@ export const Calculator: React.FC = () => {
               </div>
 
               <div className="space-y-3 bg-surface border border-border p-4 rounded-2xl transition-all hover:bg-surface/80 hover:border-primary/20">
-                <div className="flex justify-between items-center text-xs">
+                <div className="flex flex-wrap justify-between items-center gap-1 text-[10px] sm:text-xs">
                   <span className="font-semibold text-muted-foreground uppercase tracking-wider">Monthly LPG Cylinder Refills</span>
                   <span className="bg-primary/10 text-primary font-bold px-3 py-1 rounded-full border border-primary/25">{currentInput.monthlyLpgCylinders} cylinders</span>
                 </div>
@@ -291,7 +291,7 @@ export const Calculator: React.FC = () => {
               </div>
 
               <div className="space-y-3 bg-surface border border-border p-4 rounded-2xl transition-all hover:bg-surface/80 hover:border-primary/20">
-                <div className="flex justify-between items-center text-xs">
+                <div className="flex flex-wrap justify-between items-center gap-1 text-[10px] sm:text-xs">
                   <span className="font-semibold text-muted-foreground uppercase tracking-wider">Weekly Dining Out / Takeout Meals</span>
                   <span className="bg-primary/10 text-primary font-bold px-3 py-1 rounded-full border border-primary/25">{currentInput.weeklyDiningOutCount} times</span>
                 </div>
@@ -324,7 +324,7 @@ export const Calculator: React.FC = () => {
 
             <div className="space-y-5">
               <div className="space-y-3 bg-surface border border-border p-4 rounded-2xl transition-all hover:bg-surface/80 hover:border-primary/20">
-                <div className="flex justify-between items-center text-xs">
+                <div className="flex flex-wrap justify-between items-center gap-1 text-[10px] sm:text-xs">
                   <span className="font-semibold text-muted-foreground uppercase tracking-wider">Weekly Waste Generation (Trash bags)</span>
                   <span className="bg-primary/10 text-primary font-bold px-3 py-1 rounded-full border border-primary/25">{currentInput.weeklyWasteBags} bags</span>
                 </div>
@@ -341,7 +341,7 @@ export const Calculator: React.FC = () => {
               </div>
 
               <div className="space-y-3 bg-surface border border-border p-4 rounded-2xl transition-all hover:bg-surface/80 hover:border-primary/20">
-                <div className="flex justify-between items-center text-xs">
+                <div className="flex flex-wrap justify-between items-center gap-1 text-[10px] sm:text-xs">
                   <span className="font-semibold text-muted-foreground uppercase tracking-wider">Recycling & Composting Percentage</span>
                   <span className="bg-primary/10 text-primary font-bold px-3 py-1 rounded-full border border-primary/25">{currentInput.recyclingPercent}%</span>
                 </div>

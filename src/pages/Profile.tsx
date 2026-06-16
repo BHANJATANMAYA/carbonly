@@ -64,7 +64,7 @@ export const Profile: React.FC = () => {
         <span className="text-[10px] font-bold uppercase tracking-widest text-primary block">
           👤 Eco Account
         </span>
-        <h1 className="text-4xl sm:text-5xl font-black tracking-tighter leading-[0.9] font-heading text-heading">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tighter leading-[0.9] font-heading text-heading">
           USER <br />
           <span className="text-stroke-dark">PROFILE.</span>
         </h1>
@@ -75,7 +75,7 @@ export const Profile: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 relative z-10">
           {/* Left Column: Progress & Stats */}
           <div className="lg:col-span-1 space-y-6">
-            <div className="glass-panel glass-panel-hover rounded-[2.5rem] p-6 md:p-8 border border-border shadow-glass flex flex-col items-center text-center space-y-5">
+            <div className="glass-panel glass-panel-hover rounded-[2.5rem] p-4 sm:p-6 md:p-8 border border-border shadow-glass flex flex-col items-center text-center space-y-5">
               <div className="relative">
                 <div className="w-24 h-24 rounded-full bg-primary/15 text-primary border border-primary/30 shadow-sm flex items-center justify-center font-black text-4xl font-heading animate-pulse-glow">
                   {user.displayName.charAt(0).toUpperCase()}
@@ -102,7 +102,7 @@ export const Profile: React.FC = () => {
 
                 <div className="flex justify-between text-[10px] font-bold uppercase tracking-wider text-muted-foreground/80 pt-1">
                   <span>Lvl {user.level}: {getLevelBadgeName(user.level).split(' ').slice(1).join(' ')}</span>
-                  <span>{user.greenPoints} / {user.level * 300} GP</span>
+                  <span>{user.greenPoints} / {user.level < 4 ? user.level * 300 : '∞'} GP</span>
                 </div>
               </div>
 
@@ -121,7 +121,7 @@ export const Profile: React.FC = () => {
 
           {/* Right Column: Badges Showcase */}
           <div className="lg:col-span-2 space-y-6">
-            <div className="glass-panel rounded-[2.5rem] p-6 md:p-8 border border-border space-y-5">
+            <div className="glass-panel rounded-[2.5rem] p-4 sm:p-6 md:p-8 border border-border space-y-5">
               <h2 className="text-lg font-bold font-heading text-heading flex items-center gap-2">
                 <Award size={20} className="text-yellow-500" /> Badges Showcase
               </h2>
@@ -185,7 +185,7 @@ export const Profile: React.FC = () => {
             {history.map((entry) => (
               <div 
                 key={entry.id}
-                className="glass-panel glass-panel-hover rounded-2xl p-4 md:px-6 border border-border flex flex-wrap items-center justify-between gap-4 text-sm shadow-glass-sm bg-card"
+                className="glass-panel glass-panel-hover rounded-2xl p-3 sm:p-4 md:px-6 border border-border flex flex-wrap items-center justify-between gap-4 text-sm shadow-glass-sm bg-card"
               >
                 <div>
                   <span className="text-lg font-black text-heading block font-heading leading-tight">
@@ -196,7 +196,7 @@ export const Profile: React.FC = () => {
                   </span>
                 </div>
 
-                <div className="flex gap-4 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                <div className="flex flex-wrap gap-2.5 sm:gap-4 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                   <div className="flex flex-col items-center bg-surface border border-border rounded-xl px-3 py-1.5 min-w-[70px]">
                     <span className="text-emerald-600 font-extrabold text-xs">{entry.result.transport.total} kg</span>
                     <span>Transport</span>

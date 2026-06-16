@@ -24,7 +24,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
       {/* Mobile Backdrop */}
       {isOpen && (
         <div 
-          className="fixed inset-0 z-45 bg-black/60 md:hidden backdrop-blur-sm"
+          className="fixed inset-0 z-[45] bg-black/60 md:hidden backdrop-blur-sm"
           onClick={onClose}
           aria-hidden="true"
         />

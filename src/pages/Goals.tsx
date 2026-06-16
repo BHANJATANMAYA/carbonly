@@ -77,7 +77,7 @@ export const Goals: React.FC = () => {
           <span className="text-[10px] font-bold uppercase tracking-widest text-primary block">
             🎯 Carbon Reduction
           </span>
-          <h1 className="text-4xl sm:text-5xl font-black tracking-tighter leading-[0.9] font-heading text-heading">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tighter leading-[0.9] font-heading text-heading">
             GOALS & <br />
             <span className="text-stroke-dark">CHALLENGES.</span>
           </h1>
@@ -99,7 +99,7 @@ export const Goals: React.FC = () => {
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md animate-fadeIn">
           <div 
-            className="w-full max-w-md glass-panel rounded-[2.5rem] p-8 border border-border shadow-glass space-y-6 bg-card"
+            className="w-full max-w-md glass-panel rounded-[2.5rem] p-5 sm:p-8 border border-border shadow-glass space-y-6 bg-card"
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-title"
@@ -295,7 +295,7 @@ export const Goals: React.FC = () => {
                 )}
                 
                 <div className="space-y-3">
-                  <div className="flex justify-between items-center pr-16">
+                  <div className="flex justify-between items-center pr-4 sm:pr-16">
                     <span className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">
                       {challenge.durationDays}-Day Challenge
                     </span>

@@ -75,8 +75,22 @@ export const App: React.FC = () => {
           {/* Auth pages: logged-in users bounce to /dashboard */}
           <Route path="/login" element={<AuthRoute><Login /></AuthRoute>} />
           <Route path="/signup" element={<AuthRoute><Signup /></AuthRoute>} />
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/calculator" element={<Calculator />} />
+          <Route
+            path="/dashboard"
+            element={
+              <ProtectedRoute>
+                <Dashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/calculator"
+            element={
+              <ProtectedRoute>
+                <Calculator />
+              </ProtectedRoute>
+            }
+          />
           
           {/* Protected Routes */}
           <Route 

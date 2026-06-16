@@ -254,10 +254,10 @@ export const Landing: React.FC = () => {
   const stat2 = useCountUp(1500, 1800, statsInView);
 
   return (
-    <div className="space-y-32 py-0 selection:bg-primary selection:text-primary-foreground text-text bg-background">
+    <div className="space-y-16 sm:space-y-24 md:space-y-32 py-0 selection:bg-primary selection:text-primary-foreground text-text bg-background">
 
       {/* ── HERO ── */}
-      <section className="min-h-[calc(100vh-80px)] flex flex-col relative px-6 md:px-16 overflow-hidden">
+      <section className="min-h-[80vh] md:min-h-[calc(100vh-80px)] flex flex-col relative px-4 sm:px-6 md:px-16 overflow-hidden">
         <div className="absolute inset-x-0 top-[10%] md:top-[8%] flex items-start justify-center pointer-events-none select-none overflow-hidden" style={{ zIndex: 2 }}>
           <span className="font-heading font-black lowercase leading-none whitespace-nowrap text-heading opacity-10" style={{ fontSize: 'clamp(100px, 18vw, 300px)', letterSpacing: '-0.05em' }}>
             carbonly
@@ -265,12 +265,12 @@ export const Landing: React.FC = () => {
         </div>
         <div className="absolute right-[5%] md:right-[12%] top-[5%] md:top-[3%] pointer-events-none" style={{ zIndex: 1 }}>
           <div className="float-anim pointer-events-auto transition-transform duration-500 hover:scale-105">
-            <Logo className="w-[260px] h-[260px] sm:w-[380px] sm:h-[380px] md:w-[500px] md:h-[500px] lg:w-[620px] lg:h-[620px] xl:w-[720px] xl:h-[720px] drop-shadow-[0_25px_60px_rgba(126,217,87,0.25)]" />
+            <Logo className="w-[160px] h-[160px] sm:w-[380px] sm:h-[380px] md:w-[500px] md:h-[500px] lg:w-[620px] lg:h-[620px] xl:w-[720px] xl:h-[720px] drop-shadow-[0_25px_60px_rgba(126,217,87,0.25)]" />
           </div>
         </div>
         <div className="flex-1" />
         <div className="pb-8 max-w-xl" style={{ zIndex: 3 }}>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-primary leading-[1.05] font-heading">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-primary leading-[1.05] font-heading">
             Your actions build <br /> our future.
           </h1>
           <p className="mt-5 text-base sm:text-lg text-text font-medium max-w-md leading-relaxed">
@@ -292,8 +292,8 @@ export const Landing: React.FC = () => {
       </section>
 
       {/* ── STATS STRIP — animated count-up ── */}
-      <section className="px-6 md:px-16" ref={statsRef}>
-        <div className="bg-card border border-border shadow-[0_8px_30px_rgba(7,17,31,0.02)] p-8 md:p-16 grid grid-cols-1 md:grid-cols-3 gap-8 rounded-3xl relative overflow-hidden">
+      <section className="px-4 sm:px-6 md:px-16" ref={statsRef}>
+        <div className="bg-card border border-border shadow-[0_8px_30px_rgba(7,17,31,0.02)] p-5 sm:p-8 md:p-16 grid grid-cols-1 md:grid-cols-3 gap-8 rounded-3xl relative overflow-hidden">
           <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-primary/5 rounded-full blur-3xl pointer-events-none" />
 
           <div className="space-y-2">
@@ -317,7 +317,7 @@ export const Landing: React.FC = () => {
       </section>
 
       {/* ── INTERACTIVE FEATURE TABS ── */}
-      <section className="space-y-10 px-6 md:px-16" ref={featRef}>
+      <section className="space-y-10 px-4 sm:px-6 md:px-16" ref={featRef}>
         <div className="space-y-3">
           <span className="text-[10px] font-extrabold uppercase tracking-widest text-muted-foreground block">Platform Features</span>
           <h2 className="text-3xl sm:text-5xl font-black tracking-tight leading-none text-heading">
@@ -352,7 +352,7 @@ export const Landing: React.FC = () => {
         {/* Tab body — two columns */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Left — feature detail */}
-          <div className="bg-card border border-border rounded-3xl p-8 sm:p-12 space-y-6 relative overflow-hidden group hover:border-primary/20 hover:shadow-[0_16px_50px_rgba(126,217,87,0.08)] transition-all duration-500">
+          <div className="bg-card border border-border rounded-3xl p-5 sm:p-8 md:p-12 space-y-6 relative overflow-hidden group hover:border-primary/20 hover:shadow-[0_16px_50px_rgba(126,217,87,0.08)] transition-all duration-500">
             <div className="absolute inset-0 bg-gradient-to-br from-primary/3 to-transparent pointer-events-none" />
             <div className="flex items-center gap-4">
               <div className="w-14 h-14 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center flex-shrink-0">
@@ -383,7 +383,7 @@ export const Landing: React.FC = () => {
           </div>
 
           {/* Right — live animated preview */}
-          <div className="glass-panel p-6 rounded-3xl space-y-4 relative overflow-hidden">
+          <div className="glass-panel p-4 sm:p-6 rounded-3xl space-y-4 relative overflow-hidden">
             {/* Window chrome */}
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -420,11 +420,11 @@ export const Landing: React.FC = () => {
       </section>
 
       {/* ── CTA SECTION ── */}
-      <section className="relative py-12 px-6 md:px-16 overflow-hidden rounded-3xl pb-24">
+      <section className="relative py-12 px-4 sm:px-6 md:px-16 overflow-hidden rounded-3xl pb-24">
         <div className="absolute top-[20%] right-[10%] w-[350px] h-[350px] bg-primary/10 rounded-full blur-3xl pointer-events-none float-anim" />
 
         <div className="space-y-12">
-          <h2 className="text-7xl sm:text-9xl font-black tracking-tighter leading-[0.85] font-heading text-heading flex flex-col uppercase">
+          <h2 className="text-4xl sm:text-7xl md:text-9xl font-black tracking-tighter leading-[0.85] font-heading text-heading flex flex-col uppercase">
             <span className="text-stroke-dark">DON'T BE</span>
             <span className="text-primary font-black">SHY.</span>
           </h2>
